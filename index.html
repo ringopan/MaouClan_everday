@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>悪魔 - Official Portal</title>
+  <style>
+    /* Font Imports */
+    @import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;900&family=Cinzel:wght@400;600;900&family=Noto+Sans+JP:wght@300;400;700&display=swap');
+
+    /* CSS Variables */
+    :root {
+      --blood-red: #ff0000;
+      --dark-red: #4a0000;
+      --deep-crimson: #8b0000;
+      --shadow-black: #0a0a0a;
+      --text-primary: #ffffff;
+      --text-secondary: #cccccc;
+      --accent-gold: #ffd700;
+    }
+
+    /* Global Styles */
+    body,
+    html {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #000000 0%, #1a0000 50%, #000000 100%);
+      color: var(--text-primary);
+      font-family: 'Noto Sans JP', 'Shippori Mincho', serif;
+      overflow: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Background Effects */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 0, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(139, 0, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 0, 0, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Particle Effects Container */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      background: var(--blood-red);
+      border-radius: 50%;
+      opacity: 0;
+      animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0);
+      }
+      10% {
+        opacity: 1;
+        transform: translateY(90vh) scale(1);
+      }
+      90% {
+        opacity: 1;
+        transform: translateY(10vh) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(0) scale(0);
+      }
+    }
+
+    /* Loading Screen */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #000000 0%, #1a0000 50%, #000000 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      animation: fadeOut 1s ease-out 2s forwards;
+    }
+
+    .loading-content {
+      text-align: center;
+      color: var(--blood-red);
+      font-family: 'Cinzel', serif;
+    }
+
+    .loading-spinner {
+      width: 60px;
+      height: 60px;
+      border: 3px solid transparent;
+      border-top: 3px solid var(--blood-red);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeOut {
+      0% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    /* Main Layout */
+    .main-stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background:
+        radial-gradient(ellipse at center, rgba(139, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.9) 70%, #000 100%),
+        url('704_20231203205633.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    /* Header Navigation */
+    header {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.8) 100%);
+      backdrop-filter: blur(10px);
+      padding: 20px 0;
+      gap: 40px;
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, transparent, var(--blood-red), transparent) 1;
+      position: relative;
+      z-index: 10;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--blood-red) 20%, 
+        var(--accent-gold) 50%, 
+        var(--blood-red) 80%, 
+        transparent 100%);
+      box-shadow: 0 0 10px var(--blood-red);
+    }
+
+    header a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      text-transform: uppercase;
+      padding: 5px 0;
+    }
+
+    header a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blood-red), transparent);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: translateX(-50%);
+    }
+
+    header a.active,
+    header a:hover {
+      color: var(--text-primary);
+      text-shadow: 0 0 15px var(--blood-red), 0 0 25px var(--dark-red);
+      transform: translateY(-2px);
+    }
+
+    header a.active::after,
+    header a:hover::after {
+      width: 100%;
+      box-shadow: 0 0 10px var(--blood-red);
+    }
+
+    /* Enhanced Hero Section */
+    .hero-title-area {
+      text-align: center;
+      margin-top: -50px;
+      animation: fadeInUp 1.5s ease-out;
+      position: relative;
+    }
+
+    .hero-title-area::before {
+      content: 'AKUMA';
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 4rem;
+      font-weight: 900;
+      font-family: 'Cinzel', serif;
+      color: transparent;
+      background: linear-gradient(45deg, var(--blood-red), var(--accent-gold), var(--blood-red));
+      background-clip: text;
+      -webkit-background-clip: text;
+      text-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+      animation: glow 2s ease-in-out infinite alternate;
+      letter-spacing: 8px;
+    }
+
+    /* 【追加】格言用スタイル */
+    .motto-text {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.4em;
+      margin-bottom: 20px;
+      text-shadow: 0 0 15px var(--blood-red);
+      opacity: 0.8;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    @keyframes glow {
+      from { filter: brightness(1) drop-shadow(0 0 20px var(--blood-red)); }
+      to { filter: brightness(1.2) drop-shadow(0 0 40px var(--blood-red)); }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .play-btn {
+      margin-top: 30px;
+      background: linear-gradient(135deg, rgba(139, 0, 0, 0.8) 0%, rgba(255, 0, 0, 0.6) 100%);
+      border: 2px solid var(--blood-red);
+      color: var(--text-primary);
+      padding: 12px 50px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Cinzel', serif;
+      cursor: pointer;
+      letter-spacing: 3px;
+      clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      box-shadow: 
+        0 4px 15px rgba(255, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .play-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s;
+    }
+
+    .play-btn:hover::before {
+      left: 100%;
+    }
+
+    .play-btn:hover {
+      background: linear-gradient(135deg, var(--blood-red) 0%, var(--deep-crimson) 100%);
+      box-shadow: 
+        0 0 30px var(--blood-red),
+        0 0 60px rgba(255, 0, 0, 0.5),
+        0 6px 20px rgba(255, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px) scale(1.05);
+      text-shadow: 0 0 10px var(--text-primary);
+    }
+
+    .play-btn:active {
+      transform: translateY(-1px) scale(1.02);
+    }
+
+    /* 下部バナーセクション（赤いエネルギー枠の再現） */
+    .bottom-ui {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 30px;
+      animation: fadeIn 2s ease-out 0.5s both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .energy-frame {
+      position: relative;
+      padding: 20px;
+      background: 
+        linear-gradient(135deg, rgba(255, 0, 0, 0.1) 0%, rgba(139, 0, 0, 0.05) 100%),
+        radial-gradient(ellipse at center, rgba(255, 0, 0, 0.05) 0%, transparent 70%);
+      border: 3px solid transparent;
+      background-clip: padding-box;
+      box-shadow:
+        inset 0 0 30px rgba(255, 0, 0, 0.4),
+        0 0 50px rgba(255, 0, 0, 0.2),
+        0 0 100px rgba(255, 0, 0, 0.1);
+      display: grid;
+      grid-template-columns: repeat(4, 180px);
+      gap: 20px;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .energy-frame::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      right: -3px;
+      bottom: -3px;
+      background: linear-gradient(45deg, 
+        var(--blood-red) 0%, 
+        var(--accent-gold) 25%, 
+        var(--blood-red) 50%, 
+        var(--deep-crimson) 75%, 
+        var(--blood-red) 100%);
+      border-radius: 8px;
+      z-index: -1;
+      animation: borderGlow 3s linear infinite;
+    }
+
+    @keyframes borderGlow {
+      0%, 100% {
+        opacity: 0.8;
+        filter: brightness(1);
+      }
+      50% {
+        opacity: 1;
+        filter: brightness(1.2);
+      }
+    }
+
+    .banner-item {
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      border-radius: 4px;
+    }
+
+    .banner-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, 
+        rgba(255, 0, 0, 0.1) 0%, 
+        transparent 50%, 
+        rgba(139, 0, 0, 0.1) 100%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 1;
+    }
+
+    .banner-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.7) contrast(1.1) saturate(0.8);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: scale(1.05);
+    }
+
+    .banner-item:hover {
+      transform: scale(1.08) translateY(-8px) rotateZ(1deg);
+      border-color: var(--blood-red);
+      box-shadow: 
+        0 15px 40px rgba(255, 0, 0, 0.4),
+        0 0 30px rgba(255, 0, 0, 0.3),
+        inset 0 0 20px rgba(255, 0, 0, 0.2);
+      z-index: 10;
+    }
+
+    .banner-item:hover::before {
+      opacity: 1;
+    }
+
+    .banner-item:hover img {
+      filter: brightness(1) contrast(1.2) saturate(1.2);
+      transform: scale(1.1);
+    }
+
+    /* サウンドボタン */
+    .mute-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(139, 0, 0, 0.3) 100%);
+      border: 2px solid var(--blood-red);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 8px 15px;
+      letter-spacing: 1px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 4px;
+      text-transform: uppercase;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .mute-btn:hover {
+      background: linear-gradient(135deg, rgba(139, 0, 0, 0.6) 0%, rgba(255, 0, 0, 0.4) 100%);
+      color: var(--text-primary);
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .mute-btn.active {
+      color: var(--blood-red);
+      border-color: var(--blood-red);
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+    }
+
+    /* Enhanced Audio Visualizer */
+    .audio-visualizer {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 200px;
+      height: 40px;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .audio-visualizer.active {
+      opacity: 1;
+    }
+
+    .audio-bar {
+      flex: 1;
+      background: linear-gradient(to top, var(--blood-red), var(--accent-gold));
+      border-radius: 2px;
+      animation: dance 0.6s ease-in-out infinite;
+    }
+
+    .audio-bar:nth-child(1) { animation-delay: 0s; }
+    .audio-bar:nth-child(2) { animation-delay: 0.1s; }
+    .audio-bar:nth-child(3) { animation-delay: 0.2s; }
+    .audio-bar:nth-child(4) { animation-delay: 0.3s; }
+    .audio-bar:nth-child(5) { animation-delay: 0.4s; }
+    .audio-bar:nth-child(6) { animation-delay: 0.5s; }
+    .audio-bar:nth-child(7) { animation-delay: 0.6s; }
+    .audio-bar:nth-child(8) { animation-delay: 0.7s; }
+
+    @keyframes dance {
+      0%, 100% { height: 5px; }
+      50% { height: 30px; }
+    }
+
+    /* Dynamic Content Modal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .modal.active {
+      display: flex;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, rgba(139, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.9) 100%);
+      border: 2px solid var(--blood-red);
+      border-radius: 10px;
+      padding: 30px;
+      max-width: 600px;
+      width: 90%;
+      color: var(--text-primary);
+      position: relative;
+      box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+      animation: slideIn 0.3s ease-out;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: none;
+      color: var(--blood-red);
+      font-size: 24px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .modal-close:hover {
+      transform: rotate(90deg);
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* Keyboard Shortcuts Panel */
+    .shortcuts-panel {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(139, 0, 0, 0.1) 100%);
+      border: 2px solid var(--blood-red);
+      border-radius: 10px;
+      padding: 20px;
+      color: var(--text-primary);
+      display: none;
+      z-index: 2000;
+      min-width: 300px;
+    }
+
+    .shortcuts-panel.active {
+      display: block;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .shortcut-item {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 0, 0, 0.2);
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(139, 0, 0, 0.3) 100%);
+      border: 2px solid var(--blood-red);
+      color: var(--text-secondary);
+      font-size: 20px;
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 50%;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(5px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theme-toggle:hover {
+      background: linear-gradient(135deg, rgba(139, 0, 0, 0.6) 0%, rgba(255, 0, 0, 0.4) 100%);
+      color: var(--text-primary);
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+      transform: rotate(180deg);
+    }
+
+    /* Light Theme Styles */
+    body.light-theme {
+      background: linear-gradient(135deg, #f0f0f0 0%, #ffffff 50%, #f0f0f0 100%);
+      color: #333;
+    }
+
+    body.light-theme .main-stage {
+      background:
+        radial-gradient(ellipse at center, rgba(255, 100, 100, 0.2) 0%, rgba(255, 255, 255, 0.9) 70%, #fff 100%),
+        url('704_20231203205633.jpg');
+      filter: brightness(1.2) contrast(0.9);
+    }
+
+    body.light-theme header {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.8) 100%);
+      border-bottom-color: rgba(255, 0, 0, 0.3);
+    }
+
+    body.light-theme header a {
+      color: #666;
+    }
+
+    body.light-theme header a.active,
+    body.light-theme header a:hover {
+      color: var(--blood-red);
+      text-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+    }
+
+    body.light-theme .play-btn {
+      background: linear-gradient(135deg, rgba(255, 100, 100, 0.8) 0%, rgba(255, 0, 0, 0.6) 100%);
+      color: #fff;
+    }
+
+    body.light-theme .energy-frame {
+      background: 
+        linear-gradient(135deg, rgba(255, 100, 100, 0.1) 0%, rgba(255, 200, 200, 0.05) 100%),
+        radial-gradient(ellipse at center, rgba(255, 0, 0, 0.05) 0%, transparent 70%);
+      border-color: var(--blood-red);
+    }
+
+    body.light-theme .banner-item {
+      background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+      border-color: rgba(0, 0, 0, 0.1);
+    }
+
+    body.light-theme .mute-btn,
+    body.light-theme .theme-toggle {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 100, 100, 0.3) 100%);
+      border-color: var(--blood-red);
+      color: #666;
+    }
+
+    body.light-theme .mute-btn.active,
+    body.light-theme .theme-toggle:hover {
+      color: var(--blood-red);
+    }
+    /* SNSアイコン再現 */
+    .sns-footer {
+      margin-top: 20px;
+      display: flex;
+      gap: 25px;
+      font-size: 18px;
+      font-weight: 600;
+      font-family: 'Cinzel', serif;
+      color: var(--blood-red);
+      letter-spacing: 3px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .sns-footer span {
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    }
+
+    .sns-footer span:hover {
+      color: var(--accent-gold);
+      transform: translateY(-3px) scale(1.2);
+      text-shadow: 0 0 20px var(--accent-gold), 0 0 30px rgba(255, 215, 0, 0.5);
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 0.8;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* レスポンシブデザイン */
+    @media (max-width: 1200px) {
+      .energy-frame {
+        grid-template-columns: repeat(3, 160px);
+        gap: 15px;
+        padding: 15px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        gap: 20px;
+        padding: 15px 0;
+      }
+
+      header a {
+        font-size: 11px;
+        letter-spacing: 2px;
+      }
+
+      .hero-title-area {
+        margin-top: -30px;
+      }
+
+      .play-btn {
+        padding: 10px 35px;
+        font-size: 12px;
+      }
+
+      .energy-frame {
+        grid-template-columns: repeat(2, 140px);
+        gap: 12px;
+        padding: 12px;
+      }
+
+      .sns-footer {
+        gap: 20px;
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 12px 0;
+      }
+
+      header a {
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+
+      .play-btn {
+        padding: 8px 25px;
+        font-size: 11px;
+        letter-spacing: 2px;
+      }
+
+      .energy-frame {
+        grid-template-columns: repeat(2, 120px);
+        gap: 10px;
+        padding: 10px;
+      }
+
+      .sns-footer {
+        gap: 15px;
+        font-size: 14px;
+      }
+
+      .mute-btn {
+        font-size: 9px;
+        padding: 6px 12px;
+      }
+    }
+
+    @media (max-width: 320px) {
+      .energy-frame {
+        grid-template-columns: 1fr;
+        max-width: 200px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <h2>ENTERING THE REALM</h2>
+    </div>
+  </div>
+
+  <div class="particles" id="particles"></div>
+
+  <audio id="bgm" loop>
+    <source src="tari-kecak-bali-97-279399.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="main-stage">
+    <header>
+      <a href="#" class="active">HOME</a>
+      <a href="#">ABOUT</a>
+      <a href="#">GALLERY</a>
+      <a href="#">DOWNLOADS</a>
+      <a href="#">CONTACT</a>
+    </header>
+
+    <div class="hero-title-area">
+      <p class="motto-text">生きる者は死ぬことによってのみ幸福を得られる</p>
+      <button class="play-btn" onclick="togglePlay()">PLAY NOW</button>
+    </div>
+
+    <div class="bottom-ui">
+      <div class="energy-frame">
+        <div class="banner-item"><img src="704_20231203205633.jpg"></div>
+        <div class="banner-item"><img src="704_20231203205633.jpg"></div>
+        <div class="banner-item"><img src="704_20231203205633.jpg"></div>
+        <div class="banner-item"><img src="704_20231203205633.jpg"></div>
+      </div>
+
+      <div class="sns-footer">
+        <span>f</span> <span>t</span> <span>i</span> <span>y</span>
+      </div>
+      <p style="font-size: 10px; color: var(--text-secondary); margin-top: 15px; letter-spacing: 3px; font-weight: 300; text-transform: uppercase; opacity: 0.7;">
+        © AKUMA PROJECT ALL RIGHTS RESERVED. <span style="margin-left:15px; font-family:'Shippori Mincho', serif;">生きる者は死ぬことによってのみ幸福を得られる</span>
+      </p>
+    </div>
+  </div>
+
+  <button class="mute-btn" id="muteBtn" onclick="toggleMute()">SOUND: OFF</button>
+  <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</button>
+
+  <div class="audio-visualizer" id="audioVisualizer">
+    <div class="audio-bar"></div>
+    <div class="audio-bar"></div>
+    <div class="audio-bar"></div>
+    <div class="audio-bar"></div>
+    <div class="audio-bar"></div>
+    <div class="audio-bar"></div>
+    <div class="audio-bar"></div>
+    <div class="audio-bar"></div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h2 id="modalTitle">Title</h2>
+      <div id="modalBody">Content goes here...</div>
+      <p style="margin-top: 25px; font-size: 0.8rem; text-align: center; color: var(--blood-red); font-family: 'Shippori Mincho', serif; opacity: 0.6; letter-spacing: 2px;">
+        "生きる者は死ぬことによってのみ幸福を得られる"
+      </p>
+    </div>
+  </div>
+
+  <div class="shortcuts-panel" id="shortcutsPanel">
+    <h3>Keyboard Shortcuts</h3>
+    <div class="shortcut-item">
+      <span>Toggle Sound</span>
+      <span class="shortcut-key">M</span>
+    </div>
+    <div class="shortcut-item">
+      <span>Show Shortcuts</span>
+      <span class="shortcut-key">?</span>
+    </div>
+    <div class="shortcut-item">
+      <span>Play/Pause</span>
+      <span class="shortcut-key">Space</span>
+    </div>
+    <div class="shortcut-item">
+      <span>Close Panel</span>
+      <span class="shortcut-key">ESC</span>
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById('bgm');
+    const muteBtn = document.getElementById('muteBtn');
+    const audioVisualizer = document.getElementById('audioVisualizer');
+    const modal = document.getElementById('modal');
+    const shortcutsPanel = document.getElementById('shortcutsPanel');
+    const particles = document.getElementById('particles');
+    let isPlaying = false;
+
+    // Particle System
+    function createParticle() {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.width = Math.random() * 4 + 2 + 'px';
+      particle.style.height = particle.style.width;
+      particle.style.animationDelay = Math.random() * 4 + 's';
+      particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      particles.appendChild(particle);
+      
+      setTimeout(() => {
+        particle.remove();
+      }, 7000);
+    }
+
+    // Create particles periodically
+    setInterval(createParticle, 300);
+
+    // Initial particles
+    for (let i = 0; i < 20; i++) {
+      setTimeout(createParticle, i * 200);
+    }
+
+    // Modal Functions
+    function openModal(title, content) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalBody').innerHTML = content;
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+    }
+
+    // Enhanced Audio Controls
+    function toggleMute() {
+      if (audio.muted) {
+        audio.muted = false;
+        muteBtn.innerText = "SOUND: ON";
+        muteBtn.classList.add('active');
+        audioVisualizer.classList.add('active');
+      } else {
+        audio.muted = true;
+        muteBtn.innerText = "SOUND: OFF";
+        muteBtn.classList.remove('active');
+        audioVisualizer.classList.remove('active');
+      }
+    }
+
+    function togglePlay() {
+      if (audio.paused) {
+        audio.play().then(() => {
+          isPlaying = true;
+          muteBtn.innerText = "SOUND: ON";
+          muteBtn.classList.add('active');
+          audioVisualizer.classList.add('active');
+          openModal('Welcome to Akuma', 'Experience the darkness within. The realm awaits your presence.');
+        }).catch(err => {
+          console.log('Audio playback failed:', err);
+        });
+      } else {
+        audio.pause();
+        isPlaying = false;
+        audioVisualizer.classList.remove('active');
+      }
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      switch(e.key.toLowerCase()) {
+        case 'm':
+          toggleMute();
+          break;
+        case '?':
+          shortcutsPanel.classList.toggle('active');
+          break;
+        case ' ':
+          e.preventDefault();
+          togglePlay();
+          break;
+        case 'escape':
+          closeModal();
+          shortcutsPanel.classList.remove('active');
+          break;
+      }
+    });
+
+    // 初回クリックで再生開始（ブラウザ制限回避）
+    document.body.addEventListener('click', () => {
+      if (audio.paused && !isPlaying) {
+        audio.play().then(() => {
+          isPlaying = true;
+          muteBtn.innerText = "SOUND: ON";
+          muteBtn.classList.add('active');
+          muteBtn.style.color = "var(--blood-red)";
+        }).catch(err => {
+          console.log('Audio playback failed:', err);
+        });
+      }
+    }, { once: true });
+
+    // Enhanced banner interactions
+    document.querySelectorAll('.banner-item').forEach((item, index) => {
+      item.addEventListener('click', () => {
+        item.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+          item.style.transform = '';
+        }, 150);
+        
+        const contents = [
+          '<h3>Gallery</h3><p>Explore the visual manifestations of darkness.</p>',
+          '<h3>Downloads</h3><p>Acquire the tools of the abyss.</p>',
+          '<h3>About</h3><p>Learn the origins of the shadow realm.</p>',
+          '<h3>Contact</h3><p>Reach into the darkness.</p>'
+        ];
+        
+        openModal(`Section ${index + 1}`, contents[index]);
+      });
+    });
+
+    // Enhanced SNS interactions
+    document.querySelectorAll('.sns-footer span').forEach((icon, index) => {
+      icon.addEventListener('click', () => {
+        const snsNames = ['Facebook', 'Twitter', 'Instagram', 'YouTube'];
+        openModal(snsNames[index], `Connect with us on ${snsNames[index]} for more dark content.`);
+      });
+    });
+
+    // Header navigation
+    document.querySelectorAll('header a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('header a').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        
+        const section = link.innerText;
+        openModal(section, `Welcome to the ${section} section. More content coming soon.`);
+      });
+    });
+
+    // Parallax background effect
+    document.addEventListener('mousemove', (e) => {
+      const x = e.clientX / window.innerWidth;
+      const y = e.clientY / window.innerHeight;
+      
+      const mainStage = document.querySelector('.main-stage');
+      if (mainStage) {
+        mainStage.style.backgroundPosition = `${50 + x * 10}% ${50 + y * 10}%`;
+      }
+    });
+
+    // Theme Toggle
+    function toggleTheme() {
+      const body = document.body;
+      const themeToggle = document.getElementById('themeToggle');
+      
+      if (body.classList.contains('light-theme')) {
+        body.classList.remove('light-theme');
+        themeToggle.innerText = '🌙';
+        localStorage.setItem('theme', 'dark');
+      } else {
+        body.classList.add('light-theme');
+        themeToggle.innerText = '☀️';
+        localStorage.setItem('theme', 'light');
+      }
+    }
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      document.body.classList.add('light-theme');
+      document.getElementById('themeToggle').innerText = '☀️';
+    }
+
+    // Close modal on background click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+
+</html>
